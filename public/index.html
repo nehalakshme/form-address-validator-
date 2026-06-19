@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:         #2563eb;
+      --blue-hover:   #1d4ed8;
+      --blue-light:   #eff6ff;
+      --blue-border:  #bfdbfe;
+      --green:        #059669;
+      --green-light:  #ecfdf5;
+      --green-border: #a7f3d0;
+      --red:          #dc2626;
+      --red-light:    #fef2f2;
+      --red-border:   #fecaca;
+      --amber:        #b45309;
+      --amber-light:  #fffbeb;
+      --amber-border: #fde68a;
+      --navy:         #0f172a;
+      --s900:         #0f172a;
+      --s800:         #1e293b;
+      --s700:         #334155;
+      --s500:         #64748b;
+      --s400:         #94a3b8;
+      --s300:         #cbd5e1;
+      --s200:         #e2e8f0;
+      --s100:         #f1f5f9;
+      --s50:          #f8fafc;
+      --white:        #ffffff;
+      --radius-lg:    14px;
+      --radius:       10px;
+      --radius-sm:    7px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--s50);
+      color: var(--s900);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ═══════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════ */
+    .navbar {
+      background: var(--navy);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      background: var(--blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-icon svg { width: 17px; height: 17px; fill: #fff; }
+
+    .brand-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .navbar-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--s400);
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.25rem 0.65rem;
+      border-radius: 99px;
+      letter-spacing: 0.02em;
+    }
+
+    /* ═══════════════════════════════════════
+       STEP PROGRESS
+    ═══════════════════════════════════════ */
+    .steps-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--s200);
+    }
+
+    .steps-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      height: 52px;
+      gap: 0;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--s400);
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--s200);
+      color: var(--s500);
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+      flex-shrink: 0;
+    }
+
+    .step-item.active { color: var(--blue); }
+    .step-item.active .step-num { background: var(--blue); color: #fff; }
+
+    .step-item.done { color: var(--green); }
+    .step-item.done .step-num {
+      background: var(--green-light);
+      color: var(--green);
+    }
+
+    .step-item.done .step-num::before { content: '✓'; }
+    .step-item.done .step-label { display: none; }
+
+    .step-divider {
+      flex: 1;
+      height: 1px;
+      background: var(--s200);
+      margin: 0 0.75rem;
+      max-width: 80px;
+    }
+
+    /* ═══════════════════════════════════════
+       MAIN LAYOUT
+    ═══════════════════════════════════════ */
+    .main {
+      flex: 1;
+      max-width: 640px;
+      width: 100%;
+      margin: 2.5rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .page-heading {
+      margin-bottom: 1.75rem;
+    }
+
+    .page-heading h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--s900);
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+    }
+
+    .page-heading p {
+      font-size: 0.875rem;
+      color: var(--s500);
+      margin-top: 0.35rem;
+    }
+
+    /* ═══════════════════════════════════════
+       CARDS
+    ═══════════════════════════════════════ */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--s200);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 1px 4px rgba(0,0,0,.04), 0 4px 20px rgba(0,0,0,.04);
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+      animation: fadeUp 0.2s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(8px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    .card-header {
+      padding: 1.1rem 1.5rem;
+      border-bottom: 1px solid var(--s100);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .card-header-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--blue-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-header-icon svg { width: 15px; height: 15px; fill: var(--blue); }
+
+    .card-header h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--s800);
+    }
+
+    .card-body { padding: 1.5rem; }
+
+    /* ═══════════════════════════════════════
+       FORM
+    ═══════════════════════════════════════ */
+    .form-group {
+      margin-bottom: 1.35rem;
+    }
+
+    .form-group-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--s400);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .form-group-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--s100);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .field { display: flex; flex-direction: column; }
+    .field.span2 { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--s700);
+      margin-bottom: 0.38rem;
+    }
+
+    .input-wrap { position: relative; }
+
+    .input-wrap svg {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      fill: var(--s400);
+      pointer-events: none;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.62rem 0.85rem 0.62rem 2.25rem;
+      border: 1.5px solid var(--s200);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--s900);
+      background: var(--s50);
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input.no-icon { padding-left: 0.85rem; }
+
+    input:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+
+    input::placeholder { color: var(--s300); }
+
+    .submit-row { margin-top: 0.5rem; }
+
+    /* ═══════════════════════════════════════
+       BUTTONS
+    ═══════════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1.4rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, box-shadow 0.15s, transform 0.1s, border-color 0.15s;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+      width: 100%;
+      box-shadow: 0 1px 3px rgba(37,99,235,.3), 0 4px 12px rgba(37,99,235,.15);
+    }
+    .btn-blue:hover { background: var(--blue-hover); box-shadow: 0 2px 6px rgba(37,99,235,.35), 0 6px 16px rgba(37,99,235,.2); }
+
+    .btn-ghost-blue {
+      background: var(--blue-light);
+      color: var(--blue);
+      border: 1.5px solid var(--blue-border);
+      width: 100%;
+    }
+    .btn-ghost-blue:hover { background: #dbeafe; }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+      flex: 1;
+      box-shadow: 0 1px 3px rgba(5,150,105,.3);
+    }
+    .btn-green:hover { background: #047857; }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--s700);
+      border: 1.5px solid var(--s200);
+      flex: 1;
+    }
+    .btn-white:hover { background: var(--s50); border-color: var(--s300); }
+
+    .btn-pair {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    /* ═══════════════════════════════════════
+       LOADER
+    ═══════════════════════════════════════ */
+    .loader-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      padding: 2.5rem 1rem;
+    }
+
+    .loader-ring {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--s200);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loader-wrap p {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--s500);
+    }
+
+    /* ═══════════════════════════════════════
+       ALERTS
+    ═══════════════════════════════════════ */
+    .alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.855rem;
+      line-height: 1.5;
+      margin-bottom: 1.25rem;
+      border-width: 1px;
+      border-style: solid;
+    }
+
+    .alert svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; }
+
+    .alert-red  { background: var(--red-light);   color: var(--red);   border-color: var(--red-border);   }
+    .alert-blue { background: var(--blue-light);  color: #1e40af;      border-color: var(--blue-border);  }
+
+    /* ═══════════════════════════════════════
+       ADDRESS COMPARISON
+    ═══════════════════════════════════════ */
+    .compare-wrap {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .addr-card {
+      border: 1.5px solid var(--s200);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      background: var(--s50);
+    }
+
+    .addr-card.official {
+      border-color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    .addr-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--s400);
+      margin-bottom: 0.55rem;
+    }
+
+    .addr-card.official .addr-chip {
+      color: var(--blue);
+    }
+
+    .addr-chip svg { width: 10px; height: 10px; fill: currentColor; }
+
+    .addr-text {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--s700);
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .compare-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--s100);
+      border: 1px solid var(--s200);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .compare-arrow svg { width: 14px; height: 14px; fill: var(--s400); }
+
+    /* ═══════════════════════════════════════
+       CHOICE BOX
+    ═══════════════════════════════════════ */
+    .choice-box {
+      background: var(--s50);
+      border: 1.5px solid var(--s200);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+    }
+
+    .choice-box-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--s800);
+      text-align: center;
+    }
+
+    .choice-box-sub {
+      font-size: 0.8rem;
+      color: var(--s500);
+      text-align: center;
+      margin-top: 0.25rem;
+    }
+
+    /* ═══════════════════════════════════════
+       SUCCESS STATE
+    ═══════════════════════════════════════ */
+    .success-wrap {
+      text-align: center;
+      padding: 1rem 1rem 1.5rem;
+    }
+
+    .success-icon-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--green-light);
+      border: 2px solid var(--green-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      animation: popIn .3s cubic-bezier(.175,.885,.32,1.275) both;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(.5); opacity: 0; }
+      to   { transform: scale(1);  opacity: 1; }
+    }
+
+    .success-icon-ring svg { width: 30px; height: 30px; fill: var(--green); }
+
+    .success-wrap h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--s900);
+      letter-spacing: -0.02em;
+    }
+
+    .success-wrap .success-sub {
+      font-size: 0.875rem;
+      color: var(--s500);
+      margin-top: 0.35rem;
+    }
+
+    .address-saved-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 1rem auto 0;
+      background: var(--s100);
+      border: 1px solid var(--s200);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--s700);
+      max-width: 100%;
+      word-break: break-all;
+      text-align: left;
+    }
+
+    .address-saved-box svg { width: 14px; height: 14px; fill: var(--s400); flex-shrink: 0; }
+
+    /* ═══════════════════════════════════════
+       RECORDS
+    ═══════════════════════════════════════ */
+    .records-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.25rem 0 1.25rem;
+    }
+
+    .btn-toggle-records {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.1rem;
+      background: var(--white);
+      border: 1.5px solid var(--s200);
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--s500);
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+
+    .btn-toggle-records svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .btn-toggle-records:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-light); }
+
+    .records-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0;
+    }
+
+    .records-header-row h3 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--s800);
+    }
+
+    .records-count {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--s400);
+      background: var(--s100);
+      border: 1px solid var(--s200);
+      padding: 0.15rem 0.5rem;
+      border-radius: 99px;
+      margin-left: 0.5rem;
+    }
+
+    .btn-refresh {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.65rem;
+      background: var(--s50);
+      border: 1px solid var(--s200);
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--s500);
+      cursor: pointer;
+      font-family: inherit;
+      transition: background .15s;
+    }
+
+    .btn-refresh svg { width: 12px; height: 12px; }
+    .btn-refresh:hover { background: var(--s100); }
+
+    .table-scroll { overflow-x: auto; margin-top: 1rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+
+    thead th {
+      padding: 0.55rem 1rem;
+      background: var(--s50);
+      text-align: left;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--s400);
+      border-bottom: 1px solid var(--s200);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--s100);
+      color: var(--s700);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: #f7f8ff; }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--blue-light);
+      border: 1.5px solid var(--blue-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--blue);
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .name-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .name-text { font-weight: 600; color: var(--s900); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 99px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border-width: 1px;
+      border-style: solid;
+    }
+
+    .badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+    .badge-usps     { background: var(--blue-light);  color: var(--blue);  border-color: var(--blue-border);  }
+    .badge-original { background: var(--amber-light); color: var(--amber); border-color: var(--amber-border); }
+
+    .empty-records {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--s400);
+      font-size: 0.875rem;
+    }
+
+    .empty-records svg { width: 36px; height: 36px; fill: var(--s200); display: block; margin: 0 auto 0.75rem; }
+
+    /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
+    footer {
+      background: var(--white);
+      border-top: 1px solid var(--s200);
+      padding: 1rem 1.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--s400);
+    }
+
+    footer strong { color: var(--s500); }
+
+    /* ═══════════════════════════════════════
+       AUTOCOMPLETE DROPDOWN
+    ═══════════════════════════════════════ */
+    .ac-dropdown {
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border: 1.5px solid var(--s200);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 8px 30px rgba(0,0,0,.1), 0 2px 8px rgba(0,0,0,.06);
+      z-index: 200;
+      overflow: hidden;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .ac-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.7rem 0.9rem;
+      cursor: pointer;
+      border-bottom: 1px solid var(--s100);
+      transition: background 0.1s;
+    }
+
+    .ac-item:last-child { border-bottom: none; }
+
+    .ac-item:hover,
+    .ac-item.ac-active { background: var(--blue-light); }
+
+    .ac-item-pin {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--s100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ac-item-pin svg { width: 13px; height: 13px; fill: var(--s400); }
+    .ac-item:hover .ac-item-pin,
+    .ac-item.ac-active .ac-item-pin { background: #dbeafe; }
+    .ac-item:hover .ac-item-pin svg,
+    .ac-item.ac-active .ac-item-pin svg { fill: var(--blue); }
+
+    .ac-item-street {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--s900);
+      line-height: 1.3;
+    }
+
+    .ac-item-meta {
+      font-size: 0.75rem;
+      color: var(--s500);
+      margin-top: 0.15rem;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 540px) {
+      .navbar-badge { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.span2 { grid-column: 1; }
+      .compare-wrap { grid-template-columns: 1fr; }
+      .compare-arrow { display: none; }
+      .main { margin-top: 1.5rem; }
+      .page-heading h2 { font-size: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navbar ─────────────────────────── -->
+
+
+<!-- ── Step progress ──────────────────── -->
+<div class="steps-bar">
+  <div class="steps-inner">
+    <div class="step-item active" id="step1">
+      <span class="step-num">1</span>
+      <span class="step-label">Enter Information</span>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step-item" id="step2">
+      <span class="step-num">2</span>
+      <span class="step-label">Verify Address</span>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step-item" id="step3">
+      <span class="step-num">3</span>
+      <span class="step-label">Saved</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── Main content ───────────────────── -->
+<main class="main">
+
+  <!-- Page heading (hidden during loading/results) -->
+  <div class="page-heading" id="pageHeading">
+    <h2>Validate your US address</h2>
+    <p>We'll check your address against the official USPS database and standardize it.</p>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="card" id="formCard">
+    <div class="card-header">
+      <div class="card-header-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      </div>
+      <h3>Your Information</h3>
+    </div>
+    <div class="card-body">
+      <div id="formError" class="alert alert-red hidden">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        <span id="formErrorText"></span>
+      </div>
+
+      <form id="mainForm" novalidate>
+        <div class="form-group">
+          <p class="form-group-title">Personal Details</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Full Name</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <input type="text" id="name" autocomplete="name" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="age">Age</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>
+                <input type="number" id="age" min="1" max="130" required />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <p class="form-group-title">Address</p>
+          <div class="form-grid">
+            <div class="field span2">
+              <label for="streetAddress">Street Address</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <input type="text" id="streetAddress" autocomplete="off" required />
+                <div id="acDropdown" class="ac-dropdown hidden"></div>
+              </div>
+            </div>
+            <div class="field span2">
+              <label for="city">City</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24"><path d="M15 11V5l-3-3-3 3v2H3v14h18V11h-6zm-8 8H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V9h2v2zm6 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm6 12h-2v-2h2v2zm0-4h-2v-2h2v2z"/></svg>
+                <input type="text" id="city" autocomplete="address-level2" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="state">State</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+                <input type="text" id="state" maxlength="2" autocomplete="address-level1" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="zipCode">ZIP Code</label>
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                <input type="text" id="zipCode" maxlength="10" autocomplete="postal-code" required />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="btn btn-blue" id="submitBtn">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Validate Address
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div class="card hidden" id="loadingCard">
+    <div class="loader-wrap">
+      <div class="loader-ring"></div>
+      <p>Checking address with USPS database&hellip;</p>
+    </div>
+  </div>
+
+  <!-- RESULTS CARD -->
+  <div class="card hidden" id="resultsCard">
+    <div class="card-header">
+      <div class="card-header-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+      </div>
+      <h3>Verification Result</h3>
+    </div>
+    <div class="card-body">
+      <div id="resultsError" class="alert alert-red hidden">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        <span id="resultsErrorText"></span>
+      </div>
+
+      <div class="compare-wrap" id="addressCompare">
+        <div class="addr-card">
+          <div class="addr-chip">
+            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4z"/></svg>
+            You entered
+          </div>
+          <div class="addr-text" id="enteredAddressDisplay"></div>
+        </div>
+
+        <div class="compare-arrow">
+          <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5v10z"/></svg>
+        </div>
+
+        <div class="addr-card official">
+          <div class="addr-chip">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+            USPS Official
+          </div>
+          <div class="addr-text" id="uspsAddressDisplay"></div>
+        </div>
+      </div>
+
+      <div id="choiceSection" class="choice-box">
+        <p class="choice-box-title">Would you like to use the official USPS address?</p>
+        <p class="choice-box-sub">The standardized address ensures accurate mail delivery.</p>
+        <div class="btn-pair">
+          <button class="btn btn-green" id="yesBtn">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            Yes, use USPS address
+          </button>
+          <button class="btn btn-white" id="noBtn">
+            Keep my original
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS CARD -->
+  <div class="card hidden" id="successCard">
+    <div class="card-body">
+      <div class="success-wrap">
+        <div class="success-icon-ring">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <h3>Record saved!</h3>
+        <p class="success-sub" id="successSubtitle"></p>
+        <div class="address-saved-box" id="savedAddressPill">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span id="savedAddressText"></span>
+        </div>
+      </div>
+      <button class="btn btn-ghost-blue" id="startOverBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+        Validate Another Address
+      </button>
+    </div>
+  </div>
+
+  <!-- RECORDS TOGGLE -->
+  <div class="records-toggle-row">
+    <button class="btn-toggle-records" id="showRecordsBtn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+      View Saved Records
+    </button>
+  </div>
+
+  <!-- RECORDS CARD -->
+  <div class="card hidden" id="recordsCard">
+    <div class="card-header">
+      <div class="card-header-icon" style="background:#f0fdf4">
+        <svg viewBox="0 0 24 24" style="fill:var(--green)"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+      </div>
+      <h3 style="display:flex;align-items:center;gap:.35rem">
+        Saved Records <span class="records-count" id="recordsCount"></span>
+      </h3>
+      <button class="btn-refresh" id="refreshBtn" style="margin-left:auto">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+        Refresh
+      </button>
+    </div>
+    <div class="table-scroll">
+      <div id="recordsBody"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  
+</footer>
+
+<script>
+  let state = { name: '', age: 0, enteredAddress: null, uspsAddress: null };
+
+  const formCard       = document.getElementById('formCard');
+  const loadingCard    = document.getElementById('loadingCard');
+  const resultsCard    = document.getElementById('resultsCard');
+  const successCard    = document.getElementById('successCard');
+  const pageHeading    = document.getElementById('pageHeading');
+  const formError      = document.getElementById('formError');
+  const formErrorText  = document.getElementById('formErrorText');
+  const resultsError   = document.getElementById('resultsError');
+  const resultsErrorText = document.getElementById('resultsErrorText');
+  const choiceSection  = document.getElementById('choiceSection');
+
+  function show(el) { el.classList.remove('hidden'); }
+  function hide(el) { el.classList.add('hidden'); }
+  function setErr(elWrap, elText, msg) { elText.textContent = msg; show(elWrap); }
+  function clearErr(el) { hide(el); }
+
+  function setStep(n) {
+    [1,2,3].forEach(i => {
+      const el = document.getElementById('step' + i);
+      el.classList.remove('active','done');
+      if (i < n)  el.classList.add('done');
+      if (i === n) el.classList.add('active');
+    });
+  }
+
+  function formatAddress(addr) {
+    let s = addr.streetAddress + '\n' + addr.city + ', ' + addr.state + ' ' + addr.ZIPCode;
+    if (addr.ZIPPlus4) s += '-' + addr.ZIPPlus4;
+    return s;
+  }
+
+  function formatAddressString(addr) {
+    let s = addr.streetAddress + ', ' + addr.city + ', ' + addr.state + ' ' + addr.ZIPCode;
+    if (addr.ZIPPlus4) s += '-' + addr.ZIPPlus4;
+    return s;
+  }
+
+  function initials(name) {
+    return name.split(' ').filter(Boolean).slice(0,2).map(w => w[0]).join('').toUpperCase();
+  }
+
+  // ── Form submit ─────────────────────────
+  document.getElementById('mainForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErr(formError);
+
+    const name          = document.getElementById('name').value.trim();
+    const age           = parseInt(document.getElementById('age').value, 10);
+    const streetAddress = document.getElementById('streetAddress').value.trim();
+    const city          = document.getElementById('city').value.trim();
+    const stateVal      = document.getElementById('state').value.trim().toUpperCase();
+    const ZIPCode       = document.getElementById('zipCode').value.trim();
+
+    if (!name || !age || !streetAddress || !city || !stateVal || !ZIPCode) {
+      setErr(formError, formErrorText, 'Please fill in all fields.'); return;
+    }
+    if (isNaN(age) || age < 1 || age > 130) {
+      setErr(formError, formErrorText, 'Please enter a valid age (1–130).'); return;
+    }
+    if (stateVal.length !== 2) {
+      setErr(formError, formErrorText, 'State must be a 2-letter code, e.g. CA or TX.'); return;
+    }
+
+    state.name = name;
+    state.age  = age;
+
+    hide(formCard);
+    hide(pageHeading);
+    show(loadingCard);
+    setStep(2);
+
+    try {
+      const res  = await fetch('/validate-address', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ streetAddress, city, state: stateVal, ZIPCode }),
+      });
+      const data = await res.json();
+      hide(loadingCard);
+
+      if (!data.success) {
+        show(formCard);
+        show(pageHeading);
+        setStep(1);
+        setErr(formError, formErrorText, data.error || 'Validation failed. Please try again.');
+        return;
+      }
+
+      state.enteredAddress = data.enteredAddress;
+      state.uspsAddress    = data.uspsAddress;
+
+      document.getElementById('enteredAddressDisplay').textContent = formatAddress(data.enteredAddress);
+      document.getElementById('uspsAddressDisplay').textContent    = formatAddress(data.uspsAddress);
+
+      clearErr(resultsError);
+
+      if (data.isSameAddress) {
+        hide(choiceSection);
+        show(resultsCard);
+        await saveUser(formatAddressString(state.enteredAddress), 'original', true);
+      } else {
+        show(choiceSection);
+        show(resultsCard);
+      }
+    } catch {
+      hide(loadingCard);
+      show(formCard);
+      show(pageHeading);
+      setStep(1);
+      setErr(formError, formErrorText, 'Could not connect to the validation service.');
+    }
+  });
+
+  document.getElementById('yesBtn').addEventListener('click', () =>
+    saveUser(formatAddressString(state.uspsAddress), 'usps_standardized', false));
+
+  document.getElementById('noBtn').addEventListener('click', () =>
+    saveUser(formatAddressString(state.enteredAddress), 'original', false));
+
+  async function saveUser(chosenAddress, addressType, autoVerified) {
+    hide(resultsCard);
+    show(loadingCard);
+    try {
+      const res  = await fetch('/save-user', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: state.name, age: state.age, chosenAddress, addressType }),
+      });
+      const data = await res.json();
+      hide(loadingCard);
+
+      if (data.success) {
+        setStep(3);
+        const subtitle = document.getElementById('successSubtitle');
+        subtitle.textContent = autoVerified
+          ? 'Address verified — it already matches the USPS record.'
+          : addressType === 'usps_standardized'
+            ? 'Saved using the official USPS standardized address.'
+            : 'Saved using your original address as entered.';
+        document.getElementById('savedAddressText').textContent = chosenAddress;
+        show(successCard);
+
+        const recordsCard = document.getElementById('recordsCard');
+        if (!recordsCard.classList.contains('hidden')) loadRecords();
+      } else {
+        show(resultsCard);
+        setErr(resultsError, resultsErrorText, data.error || 'Failed to save. Please try again.');
+      }
+    } catch {
+      hide(loadingCard);
+      show(resultsCard);
+      setErr(resultsError, resultsErrorText, 'Could not connect to server. Please try again.');
+    }
+  }
+
+  document.getElementById('startOverBtn').addEventListener('click', () => {
+    hide(successCard);
+    document.getElementById('mainForm').reset();
+    clearErr(formError);
+    show(pageHeading);
+    show(formCard);
+    setStep(1);
+  });
+
+  // ── Records ─────────────────────────────
+  async function loadRecords() {
+    const body = document.getElementById('recordsBody');
+    body.innerHTML = '<p style="padding:1rem 1.25rem;color:var(--s400);font-size:.85rem">Loading&hellip;</p>';
+    try {
+      const res  = await fetch('/users');
+      const data = await res.json();
+
+      if (!data.success || data.users.length === 0) {
+        document.getElementById('recordsCount').textContent = '0';
+        body.innerHTML = `<div class="empty-records">
+          <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.34C18 2.54 15.96.5 13.5.5S9 2.54 9 4.66c0 .46.11.9.18 1.34H7c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h13c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg>
+          No records saved yet.</div>`;
+        return;
+      }
+
+      document.getElementById('recordsCount').textContent = data.users.length;
+
+      const rows = data.users.map(u => {
+        const badge = u.address_type === 'usps_standardized'
+          ? '<span class="badge badge-usps">USPS</span>'
+          : '<span class="badge badge-original">Original</span>';
+        const date = new Date(u.created_at).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+        const ini  = initials(u.name);
+        return `<tr>
+          <td style="color:var(--s400);font-size:.72rem;font-weight:600">#${u.id}</td>
+          <td><div class="name-cell"><div class="avatar">${ini}</div><span class="name-text">${esc(u.name)}</span></div></td>
+          <td>${u.age}</td>
+          <td style="max-width:200px;word-break:break-word;font-size:.8rem">${esc(u.address)}</td>
+          <td>${badge}</td>
+          <td style="white-space:nowrap;color:var(--s400);font-size:.78rem">${date}</td>
+        </tr>`;
+      }).join('');
+
+      body.innerHTML = `<table>
+        <thead><tr><th>#</th><th>Name</th><th>Age</th><th>Address</th><th>Type</th><th>Date</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+    } catch {
+      body.innerHTML = '<p style="padding:1rem 1.25rem;color:var(--red);font-size:.85rem">Failed to load records.</p>';
+    }
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  document.getElementById('refreshBtn').addEventListener('click', loadRecords);
+
+  document.getElementById('showRecordsBtn').addEventListener('click', () => {
+    const card = document.getElementById('recordsCard');
+    const btn  = document.getElementById('showRecordsBtn');
+    if (card.classList.contains('hidden')) {
+      show(card);
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg> Hide Records`;
+      loadRecords();
+    } else {
+      hide(card);
+      btn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg> View Saved Records`;
+    }
+  });
+
+  // ── Address Autocomplete ─────────────────
+  (function () {
+    const streetInput = document.getElementById('streetAddress');
+    const dropdown    = document.getElementById('acDropdown');
+    let suggestions   = [];
+    let activeIdx     = -1;
+    let debounceTimer = null;
+    streetInput.addEventListener('input', () => {
+      const val = streetInput.value.trim();
+      if (val.length < 2) { closeDropdown(); return; }
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => fetchSuggestions(val), 300);
+    });
+
+    streetInput.addEventListener('keydown', (e) => {
+      if (dropdown.classList.contains('hidden')) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        activeIdx = Math.min(activeIdx + 1, suggestions.length - 1);
+        highlightItem();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeIdx = Math.max(activeIdx - 1, -1);
+        highlightItem();
+      } else if (e.key === 'Enter' && activeIdx >= 0) {
+        e.preventDefault();
+        selectSuggestion(suggestions[activeIdx]);
+      } else if (e.key === 'Escape') {
+        closeDropdown();
+      }
+    });
+
+    dropdown.addEventListener('mousedown', (e) => {
+      const item = e.target.closest('.ac-item');
+      if (!item) return;
+      e.preventDefault();
+      selectSuggestion(suggestions[parseInt(item.dataset.idx, 10)]);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!streetInput.contains(e.target) && !dropdown.contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
+    async function fetchSuggestions(search) {
+      try {
+        const res  = await fetch('/autocomplete?search=' + encodeURIComponent(search));
+        const data = await res.json();
+        suggestions = data.addresses || [];
+        activeIdx   = -1;
+        renderDropdown();
+      } catch {
+        closeDropdown();
+      }
+    }
+
+    function renderDropdown() {
+      if (!suggestions.length) { closeDropdown(); return; }
+
+      dropdown.innerHTML = suggestions.map((s, i) => {
+        const street = esc(s.street || '');
+        const meta   = esc((s.city || '') + ', ' + (s.state || '') + ' ' + (s.zip || ''));
+        return `<div class="ac-item" data-idx="${i}">
+          <div class="ac-item-pin">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div>
+            <div class="ac-item-street">${street}</div>
+            <div class="ac-item-meta">${meta}</div>
+          </div>
+        </div>`;
+      }).join('');
+
+      show(dropdown);
+    }
+
+    function highlightItem() {
+      dropdown.querySelectorAll('.ac-item').forEach((el, i) => {
+        el.classList.toggle('ac-active', i === activeIdx);
+      });
+    }
+
+    function selectSuggestion(s) {
+      if (!s) return;
+      streetInput.value = s.street || '';
+      document.getElementById('city').value    = s.city  || '';
+      document.getElementById('state').value   = s.state || '';
+      document.getElementById('zipCode').value = s.zip   || '';
+      closeDropdown();
+      document.getElementById('city').focus();
+    }
+
+    function closeDropdown() {
+      hide(dropdown);
+      dropdown.innerHTML = '';
+      suggestions = [];
+      activeIdx   = -1;
+    }
+  })();
+</script>
+</body>
+</html>
